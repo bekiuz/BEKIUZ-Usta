@@ -35,7 +35,7 @@ test('calculates a valid one-floor house estimate', () => {
   assert.equal(elements.area.textContent, '80 m²');
   assert.equal(elements.wall.textContent, '108 m²');
   assert.equal(elements.volume.textContent, '32.40 m³');
-  assert.match(elements.budget.textContent, /^280\\s000\\s000 so‘m$/);
+  assert.equal(elements.budget.textContent.replaceAll(String.fromCharCode(160), ' '), '280 000 000 so‘m');
 });
 
 test('rejects non-numeric dimensions instead of displaying NaN', () => {
