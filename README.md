@@ -12,6 +12,8 @@ Uy qurish va ta'mirlash uchun brauzerda ishlaydigan dastlabki hisob-kitob yordam
 - Hisob natijalarini nusxalash.
 - Mobil ekranlarga mos interfeys.
 
+- Kiritilgan sonli qiymatlar va eshik-deraza maydoni noto‘g‘ri qiymatlarga tekshiriladi.
+
 ## Ishga tushirish
 
 Bu statik web-app. `index.html` faylini brauzerda ochish yoki GitHub Pages orqali joylashtirish mumkin. Build vositasi yoki API kaliti talab qilinmaydi.
