@@ -60,3 +60,32 @@ test('rejects invalid material inputs without overwriting the previous result', 
   app.context.materialCalc();
   assert.equal(app.elements.brickcount.textContent, 'old result');
 });
+
+
+test('rejects finite dimensions whose multiplication overflows', () => {
+  const app = createApp();
+  app.elements.l.value = '1e308';
+  app.elements.w.value = '10';
+  app.context.calc();
+  assert.match(app.elements.msg.textContent, /diapazondan tashqarida/);
+  assert.equal(app.elements.area.textContent, '80 m²');
+});
+
+test('rejects a budget that overflows after multiplying area and price', () => {
+  const app = createApp();
+  app.elements.p.value = '1e308';
+  app.context.calc();
+  assert.match(app.elements.msg.textContent, /diapazondan tashqarida/);
+  assert.equal(app.elements.budget.textContent.replaceAll(String.fromCharCode(160), ' '), '280 000 000 so‘m');
+});
+
+test('rejects material totals that overflow', () => {
+  const app = createApp();
+  app.elements.brickcount.textContent = 'old count';
+  app.elements.bricktotal.textContent = 'old total';
+  app.elements.mwall.value = '1e308';
+  app.context.materialCalc();
+  assert.match(app.elements.msg.textContent, /Material hisobida/);
+  assert.equal(app.elements.brickcount.textContent, 'old count');
+  assert.equal(app.elements.bricktotal.textContent, 'old total');
+});
